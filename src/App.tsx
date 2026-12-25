@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Pomodoro } from "./features/pomodoro/Pomodoro";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -11,9 +11,6 @@ const STORAGE = {
   rounds: `${appConfig.storagePrefix}:rounds`,
 };
 
-function readString(key: string, fallback: string): string {
-  return localStorage.getItem(key) ?? fallback;
-}
 function readNumber(key: string, fallback: number): number {
   const raw = localStorage.getItem(key);
   if (raw === null) return fallback;
@@ -22,7 +19,7 @@ function readNumber(key: string, fallback: number): number {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [focusMin, setFocusMin] = useState(() => readNumber(STORAGE.focus, 25));
   const [breakMin, setBreakMin] = useState(() => readNumber(STORAGE.brk, 5));
   const [rounds, setRounds] = useState(() => readNumber(STORAGE.rounds, 3));
